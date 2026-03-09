@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { SearchResult, categoryConfig } from "@/data/mockData";
-import * as Icons from "lucide-react";
+import { getIcon } from "@/lib/icons";
 import { toast } from "sonner";
 
 interface SearchResultItemProps {
