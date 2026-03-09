@@ -36,7 +36,7 @@ const CategoryFilter = ({ categories, activeCategory, onCategoryChange, counts }
                 : "bg-secondary text-secondary-foreground hover:bg-border"
             }`}
           >
-            {getIcon(config.icon)}
+            {getIcon(config.icon, "w-3.5 h-3.5")}
             {config.label}
             <span className="text-[10px] opacity-60">{counts[cat] || 0}</span>
           </motion.button>

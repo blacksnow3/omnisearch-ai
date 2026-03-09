@@ -10,10 +10,6 @@ interface SearchResultItemProps {
 }
 
 const SearchResultItem = ({ result, index, isSelected }: SearchResultItemProps) => {
-  const getIcon = (iconName: string, className?: string) => {
-    const IconComponent = (Icons as Record<string, React.ComponentType<{ className?: string }>>)[iconName];
-    return IconComponent ? <IconComponent className={className || "w-5 h-5"} /> : null;
-  };
 
   const catConfig = categoryConfig[result.category];
 

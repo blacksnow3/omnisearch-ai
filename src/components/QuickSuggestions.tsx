@@ -8,10 +8,6 @@ interface QuickSuggestionsProps {
 }
 
 const QuickSuggestions = ({ onSelect }: QuickSuggestionsProps) => {
-  const getIcon = (iconName: string) => {
-    const IconComponent = (Icons as Record<string, React.ComponentType<{ className?: string }>>)[iconName];
-    return IconComponent ? <IconComponent className="w-4 h-4" /> : null;
-  };
 
   return (
     <motion.div
