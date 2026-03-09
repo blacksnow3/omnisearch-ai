@@ -32,7 +32,7 @@ const QuickSuggestions = ({ onSelect }: QuickSuggestionsProps) => {
             className="flex items-center gap-3 p-3 rounded-xl bg-secondary hover:bg-border transition-all text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-primary">
-              {getIcon(item.icon)}
+              {getIcon(item.icon, "w-4 h-4")}
             </div>
             <span className="text-sm font-medium text-foreground">{item.label}</span>
           </motion.button>
