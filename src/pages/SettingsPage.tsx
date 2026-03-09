@@ -58,7 +58,6 @@ const SettingsPage = () => {
             </div>
           </motion.div>
         ))}
-      </div>
 
         {/* Sign Out */}
         <motion.button
