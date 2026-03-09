@@ -60,6 +60,24 @@ const SettingsPage = () => {
         ))}
       </div>
 
+        {/* Sign Out */}
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.35 }}
+          onClick={handleSignOut}
+          className="w-full flex items-center gap-4 p-4 rounded-xl bg-destructive/10 hover:bg-destructive/20 transition-colors mt-4"
+        >
+          <div className="w-10 h-10 rounded-xl bg-destructive/20 flex items-center justify-center">
+            <LogOut className="w-5 h-5 text-destructive" />
+          </div>
+          <div className="flex-1 text-left">
+            <span className="font-medium text-destructive text-sm">Sign Out</span>
+            <p className="text-xs text-muted-foreground">{user?.email}</p>
+          </div>
+        </motion.button>
+      </div>
+
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
