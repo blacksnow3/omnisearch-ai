@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { quickSuggestions } from "@/data/mockData";
-import * as Icons from "lucide-react";
+import { getIcon } from "@/lib/icons";
 import { Zap } from "lucide-react";
 
 interface QuickSuggestionsProps {
