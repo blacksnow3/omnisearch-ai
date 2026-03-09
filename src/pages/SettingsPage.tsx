@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Shield, Fingerprint, Eye, Database, Cpu, Bell, Palette } from "lucide-react";
+import { ArrowLeft, Shield, Fingerprint, Eye, Database, Cpu, Bell, Palette, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const settingsItems = [
   { icon: Shield, label: "Privacy & Security", desc: "All data processed locally", color: "text-success" },
