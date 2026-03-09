@@ -10,11 +10,6 @@ interface CategoryFilterProps {
 }
 
 const CategoryFilter = ({ categories, activeCategory, onCategoryChange, counts }: CategoryFilterProps) => {
-  const getIcon = (iconName: string) => {
-    const IconComponent = (Icons as Record<string, React.ComponentType<{ className?: string }>>)[iconName];
-    return IconComponent ? <IconComponent className="w-3.5 h-3.5" /> : null;
-  };
-
   return (
     <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
       <motion.button
