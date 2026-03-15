@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Fingerprint, Mail, Lock, User, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Fingerprint, Mail, Lock, User, ArrowRight, Eye, EyeOff, UserX } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
@@ -12,9 +12,15 @@ const AuthPage = () => {
   const [displayName, setDisplayName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const { signIn, signUp } = useAuth();
+  const { signIn, signUp, continueAsGuest, user, isGuest } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  // Redirect if already logged in
+  if (user || isGuest) {
+    navigate('/');
+    return null;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,6 +42,11 @@ const AuthPage = () => {
       }
     }
     setSubmitting(false);
+  };
+
+  const handleGuest = () => {
+    continueAsGuest();
+    navigate('/');
   };
 
   return (
@@ -136,6 +147,26 @@ const AuthPage = () => {
             <ArrowRight className="w-4 h-4" />
           </motion.button>
         </form>
+
+        {/* Divider */}
+        <div className="flex items-center gap-3">
+          <div className="flex-1 h-px bg-border" />
+          <span className="text-xs text-muted-foreground">or</span>
+          <div className="flex-1 h-px bg-border" />
+        </div>
+
+        {/* Guest Button */}
+        <motion.button
+          whileTap={{ scale: 0.98 }}
+          onClick={handleGuest}
+          className="w-full py-3 rounded-xl bg-secondary text-secondary-foreground font-medium text-sm flex items-center justify-center gap-2 hover:bg-border transition-colors"
+        >
+          <UserX className="w-4 h-4" />
+          Continue as Guest
+        </motion.button>
+        <p className="text-[10px] text-muted-foreground text-center">
+          Guest mode — your search history and preferences won't be saved.
+        </p>
       </motion.div>
     </div>
   );
