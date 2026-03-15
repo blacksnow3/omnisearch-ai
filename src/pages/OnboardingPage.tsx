@@ -1,44 +1,54 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Zap, Shield, Smartphone, ArrowRight, Check } from 'lucide-react';
+import { Search, Zap, Shield, Bell, ArrowRight, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useNotificationPermission } from '@/hooks/useNotificationPermission';
 
 const steps = [
   {
     icon: Search,
     title: 'Universal Search',
-    description: 'Search across all your apps, files, contacts, and messages from one place. Just type and find anything instantly.',
+    description: 'Search across all your apps, files, contacts, and messages from one place. Powered by AI for smarter results.',
     color: 'text-primary',
     bgColor: 'bg-primary/10',
   },
   {
     icon: Zap,
-    title: 'Quick Actions',
-    description: 'Use natural commands like "call John" or "open camera". Touch Engine understands what you need and acts on it.',
+    title: 'Quick Actions & Voice',
+    description: 'Use natural commands like "call John" or tap the mic for voice search. Touch Engine understands what you need.',
     color: 'text-warning',
     bgColor: 'bg-warning/10',
   },
   {
     icon: Shield,
     title: 'Privacy First',
-    description: 'All search and indexing happens locally on your device. Your personal data never leaves your phone.',
+    description: 'Your personal data stays private. We process searches securely and never share your information.',
     color: 'text-success',
     bgColor: 'bg-success/10',
   },
   {
-    icon: Smartphone,
-    title: 'Device Permissions',
-    description: 'To search your apps, files, and contacts, Touch Engine needs access to your device. Grant permissions to unlock the full experience.',
+    icon: Bell,
+    title: 'Stay Updated',
+    description: 'Enable notifications to get smart suggestions and updates. You can change this anytime in Settings.',
     color: 'text-accent',
     bgColor: 'bg-accent/10',
+    requestPermission: true,
   },
 ];
 
 const OnboardingPage = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const navigate = useNavigate();
+  const { requestPermission } = useNotificationPermission();
 
-  const handleNext = () => {
+  const handleNext = async () => {
+    const step = steps[currentStep];
+    
+    // Request notification permission on the notification step
+    if (step.requestPermission) {
+      await requestPermission();
+    }
+
     if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -100,7 +110,7 @@ const OnboardingPage = () => {
           className="w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm flex items-center justify-center gap-2"
         >
           {currentStep < steps.length - 1 ? (
-            <>Continue <ArrowRight className="w-4 h-4" /></>
+            <>{step.requestPermission ? 'Enable & Continue' : 'Continue'} <ArrowRight className="w-4 h-4" /></>
           ) : (
             <>Get Started <Check className="w-4 h-4" /></>
           )}
