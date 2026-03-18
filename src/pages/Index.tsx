@@ -8,6 +8,7 @@ import ResultsGroup from "@/components/ResultsGroup";
 import QuickSuggestions from "@/components/QuickSuggestions";
 import CommandToast from "@/components/CommandToast";
 import InstallPrompt from "@/components/InstallPrompt";
+import PermissionsRequest from "@/components/PermissionsRequest";
 import { mockResults, CategoryType, categoryConfig, nlCommands } from "@/data/mockData";
 import { useAISearch } from "@/hooks/useAISearch";
 import { useVoiceSearch } from "@/hooks/useVoiceSearch";

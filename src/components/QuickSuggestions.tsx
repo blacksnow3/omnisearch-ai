@@ -2,12 +2,28 @@ import { motion } from "framer-motion";
 import { quickSuggestions } from "@/data/mockData";
 import { getIcon } from "@/lib/icons";
 import { Zap } from "lucide-react";
+import { executeAction } from "@/lib/deviceActions";
+import { toast } from "sonner";
 
 interface QuickSuggestionsProps {
   onSelect: (label: string) => void;
 }
 
 const QuickSuggestions = ({ onSelect }: QuickSuggestionsProps) => {
+  const handleQuickAction = async (item: typeof quickSuggestions[0]) => {
+    // For settings and apps, execute the real device action directly
+    if (item.category === 'settings' || item.category === 'apps') {
+      try {
+        const message = await executeAction('open', item.label, '', item.category);
+        toast.success(message);
+      } catch (err: any) {
+        toast.error(err.message || 'Action failed');
+      }
+    } else {
+      // For others, populate search
+      onSelect(item.label);
+    }
+  };
 
   return (
     <motion.div
@@ -28,7 +44,7 @@ const QuickSuggestions = ({ onSelect }: QuickSuggestionsProps) => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 + i * 0.05 }}
             whileTap={{ scale: 0.97 }}
-            onClick={() => onSelect(item.label)}
+            onClick={() => handleQuickAction(item)}
             className="flex items-center gap-3 p-3 rounded-xl bg-secondary hover:bg-border transition-all text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-primary">
