@@ -13,28 +13,52 @@ const InstallPrompt = () => {
   const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
+    // Only dismiss permanently if user explicitly closed it
     const dismissed = localStorage.getItem('install_prompt_dismissed');
-    if (dismissed) return;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
+    
+    // Don't show if already installed
+    if (isStandalone) return;
+    
+    // If previously dismissed, wait longer before showing again (show every 3 days)
+    if (dismissed) {
+      const dismissedAt = parseInt(dismissed, 10);
+      const threeDays = 3 * 24 * 60 * 60 * 1000;
+      if (Date.now() - dismissedAt < threeDays) return;
+    }
 
     // Check if iOS
     const ua = navigator.userAgent;
     const isIOSDevice = /iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream;
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
 
-    if (isIOSDevice && !isStandalone) {
+    if (isIOSDevice) {
       setIsIOS(true);
-      setTimeout(() => setShowPrompt(true), 2000);
+      // Show immediately on iOS (with small delay for page load)
+      setTimeout(() => setShowPrompt(true), 800);
       return;
     }
 
+    // For Android/desktop, listen for beforeinstallprompt
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setTimeout(() => setShowPrompt(true), 2000);
+      // Show prompt almost immediately
+      setTimeout(() => setShowPrompt(true), 800);
     };
 
     window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
+    
+    // Fallback: if no beforeinstallprompt fires after 3s, show iOS-style instructions
+    const fallbackTimer = setTimeout(() => {
+      if (!deferredPrompt) {
+        setShowPrompt(true);
+      }
+    }, 3000);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler);
+      clearTimeout(fallbackTimer);
+    };
   }, []);
 
   const handleInstall = async () => {
@@ -50,8 +74,11 @@ const InstallPrompt = () => {
 
   const handleDismiss = () => {
     setShowPrompt(false);
-    localStorage.setItem('install_prompt_dismissed', 'true');
+    // Store timestamp instead of boolean so we can show again after 3 days
+    localStorage.setItem('install_prompt_dismissed', Date.now().toString());
   };
+
+  const isAndroid = /android/i.test(navigator.userAgent);
 
   return (
     <AnimatePresence>
@@ -74,8 +101,12 @@ const InstallPrompt = () => {
               <h3 className="font-semibold text-foreground text-sm">Install Touch Engine</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {isIOS
-                  ? 'Tap the Share button in Safari, then "Add to Home Screen" to install.'
-                  : 'Add Touch Engine to your home screen for the full app experience.'}
+                  ? 'Tap the Share button (↑) in Safari, then "Add to Home Screen" to install.'
+                  : deferredPrompt
+                    ? 'Add Touch Engine to your home screen for the full app experience with real device access.'
+                    : isAndroid
+                      ? 'Tap the menu (⋮) in Chrome, then "Add to Home Screen" to install.'
+                      : 'Add Touch Engine to your home screen for the full app experience.'}
               </p>
               {!isIOS && deferredPrompt && (
                 <motion.button

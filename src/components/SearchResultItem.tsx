@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { SearchResult, categoryConfig } from "@/data/mockData";
 import { getIcon } from "@/lib/icons";
 import { toast } from "sonner";
+import { executeAction } from "@/lib/deviceActions";
 
 interface SearchResultItemProps {
   result: SearchResult;
@@ -13,10 +14,26 @@ const SearchResultItem = ({ result, index, isSelected }: SearchResultItemProps) 
 
   const catConfig = categoryConfig[result.category];
 
-  const handleAction = (actionLabel: string) => {
-    toast.success(`${actionLabel}: ${result.title}`, {
-      description: "Action simulated in demo mode",
-    });
+  const handleAction = async (actionLabel: string) => {
+    try {
+      const message = await executeAction(
+        actionLabel,
+        result.title,
+        result.subtitle,
+        result.category
+      );
+      toast.success(message);
+    } catch (err: any) {
+      toast.error(err.message || 'Action failed');
+    }
+  };
+
+  // Also handle clicking the entire result row
+  const handleRowClick = () => {
+    const primaryAction = result.actions[0];
+    if (primaryAction) {
+      handleAction(primaryAction.action);
+    }
   };
 
   return (
@@ -24,6 +41,7 @@ const SearchResultItem = ({ result, index, isSelected }: SearchResultItemProps) 
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03, duration: 0.2 }}
+      onClick={handleRowClick}
       className={`group flex items-center gap-4 px-4 py-3 rounded-xl cursor-pointer transition-all ${
         isSelected ? "bg-primary/10 ring-1 ring-primary/30" : "hover:bg-secondary"
       }`}
@@ -57,7 +75,7 @@ const SearchResultItem = ({ result, index, isSelected }: SearchResultItemProps) 
             key={action.label}
             onClick={(e) => {
               e.stopPropagation();
-              handleAction(action.label);
+              handleAction(action.action);
             }}
             className="p-2 rounded-lg bg-secondary hover:bg-border transition-colors"
             title={action.label}
