@@ -320,6 +320,7 @@ const Index = () => {
 
       {/* PWA Install Prompt */}
       <InstallPrompt />
+      <PermissionsRequest />
     </div>
   );
 };
