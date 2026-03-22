@@ -77,13 +77,9 @@ export const searchFiles = async (query: string): Promise<SearchResult[]> => {
   return results;
 };
 
-// ── Contacts Search (via native bridge) ──
+// ── Contacts Search (via Capacitor plugin or Contact Picker API) ──
 export const searchContacts = async (query: string): Promise<SearchResult[]> => {
-  // This requires a custom Capacitor plugin or the @capacitor-community/contacts plugin
-  // For now, we use the native bridge pattern
   const results: SearchResult[] = [];
-
-  if (!isNative()) return results;
 
   try {
     // Call native plugin via Capacitor bridge
@@ -107,9 +103,8 @@ export const searchContacts = async (query: string): Promise<SearchResult[]> => 
   }
 };
 
-// ── SMS / Messages Search (via native bridge) ──
+// ── SMS / Messages Search ──
 export const searchMessages = async (query: string): Promise<SearchResult[]> => {
-  if (!isNative()) return [];
 
   try {
     const { DeviceSearch } = await import('./capacitorPlugins');
@@ -133,9 +128,8 @@ export const searchMessages = async (query: string): Promise<SearchResult[]> => 
   }
 };
 
-// ── Installed Apps Search (via native bridge) ──
+// ── Installed Apps Search ──
 export const searchInstalledApps = async (query: string): Promise<SearchResult[]> => {
-  if (!isNative()) return [];
 
   try {
     const { DeviceSearch } = await import('./capacitorPlugins');
@@ -184,12 +178,12 @@ export const openInBrowser = async (url: string) => {
 };
 
 // ── Universal Native Search ──
-// Searches across all device data sources in parallel
+// Searches across all available device data sources in parallel
 export const nativeUniversalSearch = async (
   query: string,
   category?: CategoryType | null
 ): Promise<SearchResult[]> => {
-  if (!isNative() || !query || query.length < 2) return [];
+  if (!query || query.length < 2) return [];
 
   const searches: Promise<SearchResult[]>[] = [];
 
