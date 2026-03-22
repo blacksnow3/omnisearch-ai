@@ -1,9 +1,10 @@
 /**
- * Real device actions using web APIs and intent URLs.
- * These work on actual mobile devices via PWA.
+ * Real device actions using web APIs, intent URLs, and Capacitor native plugins.
+ * Uses Capacitor when available, falls back to web APIs.
  */
+import { isNative, openNativeCamera, nativeShare, openInBrowser, hapticFeedback } from './nativeSearch';
 
-// Open the device camera using MediaDevices API
+// Open the device camera - native or web fallback
 export const openCamera = async (): Promise<void> => {
   try {
     // Try to use file input with capture attribute (most reliable on mobile)
