@@ -103,9 +103,8 @@ export const searchContacts = async (query: string): Promise<SearchResult[]> => 
   }
 };
 
-// ── SMS / Messages Search (via native bridge) ──
+// ── SMS / Messages Search ──
 export const searchMessages = async (query: string): Promise<SearchResult[]> => {
-  if (!isNative()) return [];
 
   try {
     const { DeviceSearch } = await import('./capacitorPlugins');
