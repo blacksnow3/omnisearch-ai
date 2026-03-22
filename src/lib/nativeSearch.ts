@@ -178,12 +178,12 @@ export const openInBrowser = async (url: string) => {
 };
 
 // ── Universal Native Search ──
-// Searches across all device data sources in parallel
+// Searches across all available device data sources in parallel
 export const nativeUniversalSearch = async (
   query: string,
   category?: CategoryType | null
 ): Promise<SearchResult[]> => {
-  if (!isNative() || !query || query.length < 2) return [];
+  if (!query || query.length < 2) return [];
 
   const searches: Promise<SearchResult[]>[] = [];
 
