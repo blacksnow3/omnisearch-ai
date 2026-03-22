@@ -77,13 +77,9 @@ export const searchFiles = async (query: string): Promise<SearchResult[]> => {
   return results;
 };
 
-// ── Contacts Search (via native bridge) ──
+// ── Contacts Search (via Capacitor plugin or Contact Picker API) ──
 export const searchContacts = async (query: string): Promise<SearchResult[]> => {
-  // This requires a custom Capacitor plugin or the @capacitor-community/contacts plugin
-  // For now, we use the native bridge pattern
   const results: SearchResult[] = [];
-
-  if (!isNative()) return results;
 
   try {
     // Call native plugin via Capacitor bridge
