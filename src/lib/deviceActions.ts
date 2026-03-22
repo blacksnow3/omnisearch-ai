@@ -95,18 +95,41 @@ export const openMaps = (query?: string): void => {
 };
 
 // Open a URL
-export const openUrl = (url: string): void => {
+export const openUrl = async (url: string): Promise<void> => {
+  if (isNative()) {
+    await openInBrowser(url);
+    return;
+  }
   window.open(url, '_blank');
 };
 
-// Share content using Web Share API
+// Share content using native share or Web Share API
 export const shareContent = async (title: string, text?: string): Promise<void> => {
+  if (isNative()) {
+    await nativeShare(title, text);
+    return;
+  }
   if (navigator.share) {
     await navigator.share({ title, text: text || title });
   } else {
     await navigator.clipboard.writeText(text || title);
     throw new Error('Copied to clipboard (sharing not supported)');
   }
+};
+
+// Open a native app by package name (Android) or URL scheme
+export const openNativeApp = async (packageName: string): Promise<void> => {
+  if (isNative()) {
+    try {
+      const { DeviceSearch } = await import('./capacitorPlugins');
+      await DeviceSearch.openApp({ packageName });
+      await hapticFeedback();
+    } catch {
+      throw new Error(`Cannot open ${packageName}`);
+    }
+    return;
+  }
+  throw new Error('Native app opening only available in installed app');
 };
 
 // Copy to clipboard
