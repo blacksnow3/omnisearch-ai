@@ -128,9 +128,8 @@ export const searchMessages = async (query: string): Promise<SearchResult[]> => 
   }
 };
 
-// ── Installed Apps Search (via native bridge) ──
+// ── Installed Apps Search ──
 export const searchInstalledApps = async (query: string): Promise<SearchResult[]> => {
-  if (!isNative()) return [];
 
   try {
     const { DeviceSearch } = await import('./capacitorPlugins');
