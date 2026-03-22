@@ -6,8 +6,13 @@ import { isNative, openNativeCamera, nativeShare, openInBrowser, hapticFeedback 
 
 // Open the device camera - native or web fallback
 export const openCamera = async (): Promise<void> => {
+  if (isNative()) {
+    const photo = await openNativeCamera();
+    if (!photo) throw new Error('Camera cancelled');
+    return;
+  }
+  // Web fallback
   try {
-    // Try to use file input with capture attribute (most reliable on mobile)
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/*';
